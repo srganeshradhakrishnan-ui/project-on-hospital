@@ -1,0 +1,38 @@
+[
+  {
+    "appointmentId": "APT-701",
+    "patientId": "PAT-1042",
+    "patientName": "Clara Morales",
+    "doctorId": "DOC-201",
+    "doctorName": "Dr. Elena Vance, MD",
+    "department": "Cardiology",
+    "scheduledDate": "2026-12-13",
+    "scheduledTime": "09:30",
+    "reason": "Hypertension & Lipid Panel Review",
+    "status": "Scheduled"
+  },
+  {
+    "appointmentId": "APT-702",
+    "patientId": "PAT-1043",
+    "patientName": "David Okafor",
+    "doctorId": "DOC-204",
+    "doctorName": "Dr. Kenji Tanaka, MD",
+    "department": "Internal Medicine",
+    "scheduledDate": "2026-12-13",
+    "scheduledTime": "11:00",
+    "reason": "Elevated Fasting Glucose Follow-Up",
+    "status": "Follow-Up Due"
+  },
+  {
+    "appointmentId": "APT-703",
+    "patientId": "PAT-1044",
+    "patientName": "Hannah Lindqvist",
+    "doctorId": "DOC-204",
+    "doctorName": "Dr. Kenji Tanaka, MD",
+    "department": "Internal Medicine",
+    "scheduledDate": "2026-12-14",
+    "scheduledTime": "14:15",
+    "reason": "Annual Spirometry & Wellness Check",
+    "status": "Scheduled"
+  }
+]

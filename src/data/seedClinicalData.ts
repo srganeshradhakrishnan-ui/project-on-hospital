@@ -1,0 +1,291 @@
+import doctorCardiologyImg from '../assets/images/doctor_avatar_cardiology_1797136546749.jpg';
+import doctorInternalImg from '../assets/images/doctor_avatar_internal_1797136546932.jpg';
+import clinicalSuiteBannerImg from '../assets/images/clinical_suite_banner_1797136546436.jpg';
+import {
+  AppointmentData,
+  Doctor,
+  DoctorData,
+  Patient,
+  PatientRecordJSON,
+  RecordVersionCommit,
+} from '../models/ClinicalDomain';
+
+export const CLINICAL_HERO_BANNER = clinicalSuiteBannerImg;
+
+export const SEED_DOCTORS_DATA: DoctorData[] = [
+  {
+    doctorId: 'DOC-201',
+    name: 'Dr. Elena Vance, MD',
+    specialization: 'Cardiology & Lipidology',
+    department: 'Cardiology',
+    licenseNumber: 'MD-88412-CA',
+    avatarUrl: doctorCardiologyImg,
+    consultationRoom: 'Suite 3A',
+    availableDays: ['Mon', 'Wed', 'Fri'],
+  },
+  {
+    doctorId: 'DOC-204',
+    name: 'Dr. Kenji Tanaka, MD',
+    specialization: 'Internal Medicine',
+    department: 'Internal Medicine',
+    licenseNumber: 'MD-91045-CA',
+    avatarUrl: doctorInternalImg,
+    consultationRoom: 'Suite 1B',
+    availableDays: ['Tue', 'Thu', 'Sat'],
+  },
+];
+
+export const SEED_DOCTORS: Doctor[] = SEED_DOCTORS_DATA.map((d) => new Doctor(d));
+
+export const SEED_PATIENTS_DATA: PatientRecordJSON[] = [
+  {
+    patientId: 'PAT-1042',
+    fullName: 'Clara Morales',
+    age: 54,
+    gender: 'Female',
+    bloodGroup: 'O+',
+    contactPhone: '+1-415-890-3321',
+    contactEmail: 'clara.morales@example.org',
+    emergencyContact: '+1-415-890-9912',
+    medicalHistory:
+      'Stage 1 essential hypertension diagnosed 2021; mild seasonal allergic rhinitis; appendectomy (2008).',
+    allergies: 'Penicillin (rash)',
+    primaryDoctorId: 'DOC-201',
+    registeredAt: '2026-11-18',
+    vitals: {
+      bloodPressure: '128/82',
+      heartRateBpm: 74,
+      temperatureC: 36.6,
+      spo2Percent: 98,
+    },
+    prescriptions: [
+      {
+        prescriptionId: 'RX-48210',
+        patientId: 'PAT-1042',
+        doctorId: 'DOC-201',
+        medicationName: 'Lisinopril',
+        genericName: 'Lisinopril',
+        dosage: '10 mg',
+        frequency: 'Once daily (morning)',
+        durationDays: 90,
+        instructions: 'Monitor systolic pressure weekly; avoid potassium supplements.',
+        issuedAt: '2026-12-01',
+        status: 'Active',
+      },
+      {
+        prescriptionId: 'RX-48105',
+        patientId: 'PAT-1042',
+        doctorId: 'DOC-201',
+        medicationName: 'Atorvastatin',
+        genericName: 'Atorvastatin Calcium',
+        dosage: '20 mg',
+        frequency: 'Once nightly',
+        durationDays: 90,
+        instructions: 'Take with or without food before sleep.',
+        issuedAt: '2026-11-20',
+        status: 'Active',
+      },
+    ],
+    testResults: [
+      {
+        testId: 'LAB-901',
+        testName: 'HbA1c (Glycated Hemoglobin)',
+        value: '5.5',
+        unit: '%',
+        referenceRange: '4.0 - 5.6 %',
+        status: 'Normal',
+        recordedAt: '2026-12-02',
+        orderedByDoctorId: 'DOC-201',
+      },
+      {
+        testId: 'LAB-902',
+        testName: 'LDL Cholesterol',
+        value: '134',
+        unit: 'mg/dL',
+        referenceRange: '< 100 mg/dL',
+        status: 'Borderline',
+        recordedAt: '2026-12-02',
+        orderedByDoctorId: 'DOC-201',
+      },
+    ],
+  },
+  {
+    patientId: 'PAT-1043',
+    fullName: 'David Okafor',
+    age: 41,
+    gender: 'Male',
+    bloodGroup: 'A+',
+    contactPhone: '+1-415-612-7740',
+    contactEmail: 'd.okafor@example.org',
+    emergencyContact: '+1-415-612-7701',
+    medicalHistory:
+      'Type 2 diabetes mellitus managed on oral therapy; no history of cardiovascular events.',
+    allergies: 'Sulfa drugs',
+    primaryDoctorId: 'DOC-204',
+    registeredAt: '2026-11-25',
+    vitals: {
+      bloodPressure: '118/76',
+      heartRateBpm: 68,
+      temperatureC: 36.8,
+      spo2Percent: 99,
+    },
+    prescriptions: [
+      {
+        prescriptionId: 'RX-48390',
+        patientId: 'PAT-1043',
+        doctorId: 'DOC-204',
+        medicationName: 'Metformin',
+        genericName: 'Metformin Hydrochloride',
+        dosage: '500 mg',
+        frequency: 'Twice daily with meals',
+        durationDays: 60,
+        instructions: 'Take with breakfast and dinner to minimize GI discomfort.',
+        issuedAt: '2026-12-04',
+        status: 'Active',
+      },
+    ],
+    testResults: [
+      {
+        testId: 'LAB-905',
+        testName: 'Fasting Blood Glucose',
+        value: '146',
+        unit: 'mg/dL',
+        referenceRange: '70 - 99 mg/dL',
+        status: 'Critical',
+        recordedAt: '2026-12-08',
+        orderedByDoctorId: 'DOC-204',
+      },
+      {
+        testId: 'LAB-906',
+        testName: 'eGFR (Renal Function)',
+        value: '94',
+        unit: 'mL/min/1.73m2',
+        referenceRange: '> 90',
+        status: 'Normal',
+        recordedAt: '2026-12-08',
+        orderedByDoctorId: 'DOC-204',
+      },
+    ],
+  },
+  {
+    patientId: 'PAT-1044',
+    fullName: 'Hannah Lindqvist',
+    age: 33,
+    gender: 'Female',
+    bloodGroup: 'B-',
+    contactPhone: '+1-650-442-1988',
+    contactEmail: 'hannah.l@example.org',
+    emergencyContact: '+1-650-442-1900',
+    medicalHistory:
+      'Mild exercise-induced asthma; iron-deficiency anemia resolved in 2024; routine wellness checkups.',
+    allergies: 'None reported',
+    primaryDoctorId: 'DOC-204',
+    registeredAt: '2026-12-01',
+    vitals: {
+      bloodPressure: '112/72',
+      heartRateBpm: 64,
+      temperatureC: 36.5,
+      spo2Percent: 99,
+    },
+    prescriptions: [
+      {
+        prescriptionId: 'RX-48411',
+        patientId: 'PAT-1044',
+        doctorId: 'DOC-204',
+        medicationName: 'Albuterol Sulfate HFA',
+        genericName: 'Albuterol',
+        dosage: '90 mcg/actuation',
+        frequency: '2 puffs as needed pre-exercise',
+        durationDays: 180,
+        instructions: 'Inhale 15 minutes before vigorous cardiovascular activity.',
+        issuedAt: '2026-12-03',
+        status: 'Active',
+      },
+    ],
+    testResults: [
+      {
+        testId: 'LAB-910',
+        testName: 'Serum Ferritin',
+        value: '48',
+        unit: 'ng/mL',
+        referenceRange: '15 - 150 ng/mL',
+        status: 'Normal',
+        recordedAt: '2026-12-05',
+        orderedByDoctorId: 'DOC-204',
+      },
+    ],
+  },
+];
+
+export const SEED_APPOINTMENTS: AppointmentData[] = [
+  {
+    appointmentId: 'APT-701',
+    patientId: 'PAT-1042',
+    patientName: 'Clara Morales',
+    doctorId: 'DOC-201',
+    doctorName: 'Dr. Elena Vance, MD',
+    department: 'Cardiology',
+    scheduledDate: '2026-12-13',
+    scheduledTime: '09:30',
+    reason: 'Hypertension & Lipid Panel Review',
+    status: 'Scheduled',
+  },
+  {
+    appointmentId: 'APT-702',
+    patientId: 'PAT-1043',
+    patientName: 'David Okafor',
+    doctorId: 'DOC-204',
+    doctorName: 'Dr. Kenji Tanaka, MD',
+    department: 'Internal Medicine',
+    scheduledDate: '2026-12-13',
+    scheduledTime: '11:00',
+    reason: 'Elevated Fasting Glucose Follow-Up',
+    status: 'Follow-Up Due',
+  },
+  {
+    appointmentId: 'APT-703',
+    patientId: 'PAT-1044',
+    patientName: 'Hannah Lindqvist',
+    doctorId: 'DOC-204',
+    doctorName: 'Dr. Kenji Tanaka, MD',
+    department: 'Internal Medicine',
+    scheduledDate: '2026-12-14',
+    scheduledTime: '14:15',
+    reason: 'Annual Spirometry & Wellness Check',
+    status: 'Scheduled',
+  },
+];
+
+export const SEED_GIT_HISTORY: RecordVersionCommit[] = [
+  {
+    commitHash: 'c8f4a19',
+    branch: 'main',
+    author: 'Dr. Elena Vance',
+    timestamp: '2026-12-08 16:40',
+    message: 'Merge PR #14: Add critical glucose lab flag for PAT-1043',
+    patientId: 'PAT-1043',
+    snapshotSummary: 'LAB-905 Fasting Glucose 146 mg/dL marked Critical; follow-up scheduled',
+  },
+  {
+    commitHash: '91b2e04',
+    branch: 'feature/pharma-rx-sync',
+    author: 'Dr. Kenji Tanaka',
+    timestamp: '2026-12-04 10:15',
+    message: 'Prescribe Metformin 500mg BID for PAT-1043',
+    patientId: 'PAT-1043',
+    snapshotSummary: 'RX-48390 Metformin Hydrochloride 500 mg issued for 60 days',
+  },
+  {
+    commitHash: '4d7c881',
+    branch: 'feature/patient-intake',
+    author: 'Clinical Intake Desk',
+    timestamp: '2026-12-01 09:05',
+    message: 'Register PAT-1044 with validated blood group B- and spirometry note',
+    patientId: 'PAT-1044',
+    snapshotSummary: 'Initial registration verified against PAT-XXXX schema',
+  },
+];
+
+export function instantiateSeedPatients(): Patient[] {
+  return SEED_PATIENTS_DATA.map((record) => new Patient(record));
+}

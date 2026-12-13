@@ -1,0 +1,6 @@
+{
+  "name": "CareLedger Clinical Portal",
+  "description": "Patient Health Record System featuring responsive Bootstrap registration, CSS Grid clinical dashboard, validated records, dynamic DOM updates, async pharma API lookup, TypeScript domain models, and DevOps automation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,14 @@
+# EX10: Cron configuration for automated clinical appointment summaries & health check reminders
+# Install with: crontab scripts/health-reminders.cron
+SHELL=/bin/bash
+PATH=/usr/local/bin:/usr/bin:/bin
+CLINICAL_HOME=/app/applet
+
+# Daily 07:00 AM - Generate morning appointment summary report
+0 7 * * * cd "$CLINICAL_HOME" && ./scripts/appointment-summary.sh data/appointments.json "$(date +\%Y-\%m-\%d)" >> logs/cron-summary.log 2>&1
+
+# Daily 18:00 PM - Dispatch patient health checkup reminders
+0 18 * * * cd "$CLINICAL_HOME" && ./scripts/health-reminders.sh data/appointments.json >> logs/cron-reminders.log 2>&1
+
+# Weekly Monday 08:00 AM - Full audit across all scheduled and follow-up appointments
+0 8 * * 1 cd "$CLINICAL_HOME" && ./scripts/appointment-summary.sh data/appointments.json ALL >> logs/weekly-audit.log 2>&1
